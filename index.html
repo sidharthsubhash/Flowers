@@ -2,29 +2,102 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08050b"><title>A little garden for you ♡</title>
+<meta name="theme-color" content="#050308"><title>Flowers</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08050b}canvas{position:fixed;inset:0;width:100%;height:100%}
-.message{position:fixed;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,540px);text-align:center;pointer-events:none;color:#fff0f5;text-shadow:0 2px 18px #09040b,0 0 28px #ff5a9f59;animation:in 2s ease both}
-.eyebrow{font:10px Arial,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:#f7b5cf;margin-bottom:16px}h1{font:400 clamp(36px,7vw,66px)/1.05 Georgia,serif;margin:0}h1 span{color:#ff8eb9;font-style:italic}.sub{font:12px/1.8 Arial,sans-serif;letter-spacing:.12em;color:#f6d5e1;margin-top:18px}.heart{color:#ff82b1;animation:pulse 1.6s infinite;display:inline-block}.hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;color:#d9a8bc;font:10px Arial;letter-spacing:.2em;text-transform:uppercase}
-@keyframes in{from{opacity:0;transform:translate(-50%,-44%)}to{opacity:1;transform:translate(-50%,-50%)}}@keyframes pulse{50%{transform:scale(1.4);text-shadow:0 0 18px #ff5e9d}}
-@media(max-width:600px){.message{top:48%}.sub{max-width:270px;margin:16px auto 0}.eyebrow{letter-spacing:.3em}.hint{font-size:9px}}
-</style></head><body>
-<canvas id="garden"></canvas>
-<div class="message"><div class="eyebrow">A little garden, just for you</div><h1>For my <span>favourite</span><br>person.</h1><div class="sub">I couldn't bring you the stars,<br>so I made you a few flowers instead. <span class="heart">♡</span></div></div>
-<div class="hint">tap anywhere to grow a little more love</div>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050308}canvas{display:block;width:100%;height:100%;touch-action:manipulation}
+</style></head>
+<body><canvas id="garden"></canvas>
 <script>
-(()=>{const c=document.querySelector('canvas'),g=c.getContext('2d');let w,h,dpr,t=0,flowers=[],dust=[];
-const R=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-function bloom(x,y,s,r=0){return{x,y,s,r,p:R(0,6.28),open:0,h:R(-8,8)}}
-function size(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;g.setTransform(dpr,0,0,dpr,0,0);let p=w<650?[[.08,.32,.72,-.4],[.88,.34,.78,.35],[.25,.72,.64,-.18],[.76,.78,.67,.2],[.52,.17,.47,0]]:[[.12,.42,.82,-.35],[.87,.39,.82,.32],[.3,.77,.72,-.16],[.72,.76,.72,.2],[.5,.16,.58,0],[.04,.82,.54,-.3],[.97,.83,.55,.25]];flowers=p.map(a=>bloom(w*a[0],h*a[1],Math.min(w,h)*a[2]/5.7,a[3]))}
-function petal(f,i,b){let L=66*f.s*b,W=28*f.s*b;g.save();g.rotate(i*Math.PI/3+Math.sin(t*.7+f.p+i)*.045);let q=g.createLinearGradient(0,0,0,-L);q.addColorStop(0,'#a91350');q.addColorStop(.25,`hsl(${334+f.h},90%,51%)`);q.addColorStop(.72,'#f65c9b');q.addColorStop(1,'#ffb4cf');g.fillStyle=q;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-W*.82,-L*.25,-W*.78,-L*.82,0,-L);g.bezierCurveTo(W*.78,-L*.82,W*.82,-L*.25,0,0);g.fill();g.strokeStyle='#ffd3e477';g.lineWidth=.8*f.s;g.stroke();
-for(let side of [-1,1])for(let k=0;k<38;k++){let z=.12+k/46,e=side*W*.78*Math.sin(Math.PI*z*.92),o=side*R(2,8)*f.s;g.strokeStyle=`rgba(255,220,235,${R(.15,.5)})`;g.lineWidth=.55;g.beginPath();g.moveTo(e,-L*z);g.quadraticCurveTo(e+o*.3,-L*z-R(1,5)*f.s,e+o,-L*z-R(2,7)*f.s);g.stroke()}
-for(let v=-2;v<=2;v++){g.strokeStyle='#ffd5e133';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(v*W*.18,-L*.45,v*W*.18,-L*.88);g.stroke()}g.restore()}
-function draw(f,dt){f.open=Math.min(1,f.open+dt*.32);let b=cl(f.open*1.2,0,1);if(!b)return;let breeze=Math.sin(t*.42+f.p)*.1+Math.sin(t*.83+f.p*.7)*.035;g.save();g.translate(f.x,f.y);g.rotate(f.r+breeze+Math.sin(t*1.25+f.p)*.018);let stem=h*.24*f.s/90;g.lineCap='round';g.lineWidth=3*f.s;g.strokeStyle='#527b3c';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(12*f.s,stem*38,3*f.s,stem*100);g.stroke();
-for(let j=0;j<2;j++){g.save();g.translate(0,stem*(40+j*24));g.rotate((j?.7:-.65)+breeze);g.fillStyle=j?'#315f34':'#477c39';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(30*f.s,-27*f.s,52*f.s,-8*f.s);g.quadraticCurveTo(30*f.s,13*f.s,0,0);g.fill();g.restore()}
-g.translate(0,-4*f.s);g.rotate(Math.sin(t*.9+f.p)*.025);g.scale(b,b);for(let i=0;i<6;i++)petal(f,i,b);let core=g.createRadialGradient(0,-5*f.s,1,0,-5*f.s,20*f.s);core.addColorStop(0,'#fff2a0');core.addColorStop(.4,'#d6d34c');core.addColorStop(1,'#84933300');g.fillStyle=core;g.beginPath();g.ellipse(0,-7*f.s,17*f.s,13*f.s,0,0,7);g.fill();for(let k=0;k<13;k++){let a=k*7/13;g.strokeStyle=k%2?'#e8db6c':'#f5b85a';g.lineWidth=1.2*f.s;g.beginPath();g.moveTo(Math.cos(a)*5*f.s,-7*f.s+Math.sin(a)*4*f.s);g.lineTo(Math.cos(a)*R(18,29)*f.s,-7*f.s+Math.sin(a)*R(16,24)*f.s);g.stroke()}g.restore()}
-function frame(now){let dt=Math.min(.04,(now-(frame.last||now))/1000);frame.last=now;t+=dt;g.fillStyle='#08050b';g.fillRect(0,0,w,h);let bg=g.createRadialGradient(w/2,h*.48,0,w/2,h*.48,Math.max(w,h)*.7);bg.addColorStop(0,'#52103030');bg.addColorStop(1,'#08050b00');g.fillStyle=bg;g.fillRect(0,0,w,h);if(Math.random()<.3)dust.push({x:R(0,w),y:R(0,h),life:1,r:R(.5,1.7),vx:R(-4,4),vy:R(-10,-2)});dust=dust.filter(p=>p.life>0);for(let p of dust){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt*.16;g.fillStyle=`rgba(255,190,220,${p.life*.45})`;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}flowers.slice().sort((a,b)=>a.y-b.y).forEach(f=>draw(f,dt));requestAnimationFrame(frame)}
-function tap(x,y){for(let i=0;i<22;i++)dust.push({x,y,life:1,r:R(1,2.7),vx:R(-48,48),vy:R(-55,25)});flowers.push(bloom(x,y,Math.min(w,h)*.105,R(-.3,.3)));if(flowers.length>13)flowers.shift()}
-c.addEventListener('pointerdown',e=>tap(e.clientX,e.clientY));addEventListener('resize',size);size();requestAnimationFrame(frame)})();
+(()=> {
+const canvas=document.getElementById('garden'),ctx=canvas.getContext('2d');
+let w,h,dpr,t=0,flowers=[],particles=[];
+const rand=(a,b)=>a+Math.random()*(b-a);
+function makeFlower(x,y,s,angle,seed){return{x,y,s,angle,seed,phase:rand(0,6.28),bloom:0,petals:6};}
+function resize(){
+ dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const mobile=w<650,spots=mobile?
+ [[.14,.42,.85,-.23],[.86,.37,.78,.24],[.31,.76,.65,-.1],[.73,.79,.69,.18],[.52,.15,.48,0]]:
+ [[.12,.42,.83,-.22],[.88,.39,.82,.22],[.29,.78,.73,-.12],[.72,.77,.72,.16],[.5,.15,.57,0],[.025,.8,.55,-.2],[.98,.82,.54,.2]];
+ flowers=spots.map((p,i)=>makeFlower(w*p[0],h*p[1],Math.min(w,h)*p[2]/5.5,p[3],i));
+}
+function drawLeaf(x,y,s,side,phase){
+ ctx.save();ctx.translate(x,y);ctx.rotate(side*(.62+Math.sin(t*.5+phase)*.06));
+ const g=ctx.createLinearGradient(0,-s*.2,side*s*.85,s*.1);
+ g.addColorStop(0,'#9aaa4a');g.addColorStop(.35,'#456c32');g.addColorStop(1,'#142c20');
+ ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);
+ ctx.bezierCurveTo(side*s*.2,-s*.36,side*s*.92,-s*.48,side*s,-s*.12);
+ ctx.bezierCurveTo(side*s*.65,s*.2,side*s*.18,s*.18,0,0);ctx.fill();
+ ctx.strokeStyle='rgba(197,211,119,.38)';ctx.lineWidth=Math.max(.7,s*.012);
+ ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(side*s*.48,-s*.1,side*s*.94,-s*.13);ctx.stroke();ctx.restore();
+}
+function petal(f,i,open){
+ const length=f.s*.78*open,width=f.s*.29*open;
+ ctx.save();
+ const flutter=Math.sin(t*.72+f.phase+i*.9)*.035;
+ ctx.rotate(i*Math.PI/3+flutter);
+ // recurved lily petal silhouette, pinched at the throat and pointed at its tip
+ const grad=ctx.createLinearGradient(0,0,0,-length);
+ grad.addColorStop(0,'#a91b55');grad.addColorStop(.2,'#df397c');grad.addColorStop(.57,'#f477a6');grad.addColorStop(.86,'#ffabc5');grad.addColorStop(1,'#ffd0dc');
+ ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(0,0);
+ ctx.bezierCurveTo(-width*.38,-length*.12,-width*.9,-length*.55,-width*.48,-length*.83);
+ ctx.bezierCurveTo(-width*.2,-length*1.04,width*.2,-length*1.04,width*.48,-length*.83);
+ ctx.bezierCurveTo(width*.9,-length*.55,width*.38,-length*.12,0,0);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='rgba(255,210,225,.52)';ctx.lineWidth=Math.max(.6,f.s*.008);ctx.stroke();
+ // fine pale hairs along both margins
+ for(const side of [-1,1])for(let k=0;k<46;k++){
+  const q=.12+k/58,edge=side*width*(.22+.52*Math.sin(Math.PI*q*.88));
+  const outward=side*rand(2,7)*f.s/100;
+  ctx.strokeStyle='rgba(255,222,235,'+rand(.16,.48)+')';ctx.lineWidth=.55;
+  ctx.beginPath();ctx.moveTo(edge,-length*q);
+  ctx.quadraticCurveTo(edge+outward*.4,-length*q-2,edge+outward,-length*q-rand(2,5)*f.s/100);ctx.stroke();
+ }
+ // central pink vein and subtle side veins
+ ctx.strokeStyle='rgba(255,218,230,.28)';ctx.lineWidth=Math.max(.7,f.s*.009);
+ ctx.beginPath();ctx.moveTo(0,-f.s*.04);ctx.quadraticCurveTo(0,-length*.48,0,-length*.91);ctx.stroke();
+ for(let v of [-1,1]){ctx.beginPath();ctx.moveTo(0,-length*.2);ctx.quadraticCurveTo(v*width*.24,-length*.48,v*width*.3,-length*.7);ctx.stroke();}
+ // little magenta freckles near the throat
+ for(let k=0;k<9;k++){const px=rand(-1,1)*width*.23,py=-length*rand(.16,.38);ctx.fillStyle='rgba(137,14,64,.5)';ctx.beginPath();ctx.arc(px,py,Math.max(.55,f.s*.009),0,Math.PI*2);ctx.fill();}
+ ctx.restore();
+}
+function drawFlower(f,dt){
+ f.bloom=Math.min(1,f.bloom+dt*.24);const open=Math.min(1,f.bloom*1.35);
+ const breeze=Math.sin(t*.38+f.phase)*.075+Math.sin(t*.81+f.phase*.6)*.025;
+ ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle+breeze);
+ // slender curved stem
+ const stem=f.s*1.9;
+ ctx.lineCap='round';ctx.lineWidth=Math.max(1.4,f.s*.035);
+ const sg=ctx.createLinearGradient(0,0,0,stem);sg.addColorStop(0,'#8b9b49');sg.addColorStop(1,'#173523');ctx.strokeStyle=sg;
+ ctx.beginPath();ctx.moveTo(0,-f.s*.04);ctx.bezierCurveTo(f.s*.12,stem*.35,-f.s*.12,stem*.68,0,stem);ctx.stroke();
+ drawLeaf(0,stem*.36,f.s*.75,-1,f.phase);drawLeaf(0,stem*.61,f.s*.82,1,f.phase+1);
+ ctx.save();ctx.translate(0,-f.s*.06);ctx.rotate(Math.sin(t*.68+f.phase)*.025);ctx.scale(open,open);
+ // six long, elegant lily tepals
+ for(let i=0;i<6;i++)petal(f,i,1);
+ // green-gold throat
+ const throat=ctx.createRadialGradient(0,-f.s*.11,1,0,-f.s*.12,f.s*.23);
+ throat.addColorStop(0,'#fff2a2');throat.addColorStop(.35,'#d7d65a');throat.addColorStop(.75,'#a0a43c');throat.addColorStop(1,'rgba(100,110,35,0)');
+ ctx.fillStyle=throat;ctx.beginPath();ctx.ellipse(0,-f.s*.12,f.s*.18,f.s*.13,0,0,Math.PI*2);ctx.fill();
+ // long curved filaments and golden anthers
+ for(let k=0;k<6;k++){
+  const a=k*Math.PI/3+.22,baseX=Math.cos(a)*f.s*.07,baseY=-f.s*.12+Math.sin(a)*f.s*.045;
+  const ex=Math.cos(a)*f.s*.3,ey=-f.s*(.43+(.5+.5*Math.sin(k*8))* .09);
+  ctx.strokeStyle='#e9c66d';ctx.lineWidth=Math.max(1,f.s*.012);ctx.beginPath();ctx.moveTo(baseX,baseY);ctx.quadraticCurveTo(ex*.45,ey*.5,ex,ey);ctx.stroke();
+  ctx.save();ctx.translate(ex,ey);ctx.rotate(a*.15);ctx.fillStyle='#e9b84e';ctx.beginPath();ctx.ellipse(0,0,f.s*.045,f.s*.019,-.25,0,Math.PI*2);ctx.fill();ctx.restore();
+ }
+ ctx.restore();ctx.restore();
+}
+function frame(now){
+ const dt=Math.min(.04,(now-(frame.last||now))/1000);frame.last=now;t+=dt;
+ ctx.fillStyle='#050308';ctx.fillRect(0,0,w,h);
+ const glow=ctx.createRadialGradient(w*.5,h*.48,0,w*.5,h*.48,Math.max(w,h)*.72);
+ glow.addColorStop(0,'rgba(65,12,38,.16)');glow.addColorStop(1,'rgba(5,3,8,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ if(Math.random()<.16)particles.push({x:rand(0,w),y:rand(0,h),life:1,r:rand(.5,1.4),vx:rand(-3,3),vy:rand(-7,-1)});
+ particles=particles.filter(p=>p.life>0);
+ for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt*.13;ctx.fillStyle='rgba(255,190,218,'+(p.life*.34)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}
+ flowers.slice().sort((a,b)=>a.y-b.y).forEach(f=>drawFlower(f,dt));
+ requestAnimationFrame(frame);
+}
+canvas.addEventListener('pointerdown',e=>{for(let i=0;i<12;i++)particles.push({x:e.clientX,y:e.clientY,life:1,r:rand(1,2),vx:rand(-25,25),vy:rand(-30,10)});});
+addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+})();
 </script></body></html>
