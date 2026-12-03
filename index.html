@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08050b"><title>A little garden for you ♡</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08050b}canvas{position:fixed;inset:0;width:100%;height:100%}
+.message{position:fixed;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,540px);text-align:center;pointer-events:none;color:#fff0f5;text-shadow:0 2px 18px #09040b,0 0 28px #ff5a9f59;animation:in 2s ease both}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:#f7b5cf;margin-bottom:16px}h1{font:400 clamp(36px,7vw,66px)/1.05 Georgia,serif;margin:0}h1 span{color:#ff8eb9;font-style:italic}.sub{font:12px/1.8 Arial,sans-serif;letter-spacing:.12em;color:#f6d5e1;margin-top:18px}.heart{color:#ff82b1;animation:pulse 1.6s infinite;display:inline-block}.hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;color:#d9a8bc;font:10px Arial;letter-spacing:.2em;text-transform:uppercase}
+@keyframes in{from{opacity:0;transform:translate(-50%,-44%)}to{opacity:1;transform:translate(-50%,-50%)}}@keyframes pulse{50%{transform:scale(1.4);text-shadow:0 0 18px #ff5e9d}}
+@media(max-width:600px){.message{top:48%}.sub{max-width:270px;margin:16px auto 0}.eyebrow{letter-spacing:.3em}.hint{font-size:9px}}
+</style></head><body>
+<canvas id="garden"></canvas>
+<div class="message"><div class="eyebrow">A little garden, just for you</div><h1>For my <span>favourite</span><br>person.</h1><div class="sub">I couldn't bring you the stars,<br>so I made you a few flowers instead. <span class="heart">♡</span></div></div>
+<div class="hint">tap anywhere to grow a little more love</div>
+<script>
+(()=>{const c=document.querySelector('canvas'),g=c.getContext('2d');let w,h,dpr,t=0,flowers=[],dust=[];
+const R=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+function bloom(x,y,s,r=0){return{x,y,s,r,p:R(0,6.28),open:0,h:R(-8,8)}}
+function size(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;g.setTransform(dpr,0,0,dpr,0,0);let p=w<650?[[.08,.32,.72,-.4],[.88,.34,.78,.35],[.25,.72,.64,-.18],[.76,.78,.67,.2],[.52,.17,.47,0]]:[[.12,.42,.82,-.35],[.87,.39,.82,.32],[.3,.77,.72,-.16],[.72,.76,.72,.2],[.5,.16,.58,0],[.04,.82,.54,-.3],[.97,.83,.55,.25]];flowers=p.map(a=>bloom(w*a[0],h*a[1],Math.min(w,h)*a[2]/5.7,a[3]))}
+function petal(f,i,b){let L=66*f.s*b,W=28*f.s*b;g.save();g.rotate(i*Math.PI/3+Math.sin(t*.7+f.p+i)*.045);let q=g.createLinearGradient(0,0,0,-L);q.addColorStop(0,'#a91350');q.addColorStop(.25,`hsl(${334+f.h},90%,51%)`);q.addColorStop(.72,'#f65c9b');q.addColorStop(1,'#ffb4cf');g.fillStyle=q;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-W*.82,-L*.25,-W*.78,-L*.82,0,-L);g.bezierCurveTo(W*.78,-L*.82,W*.82,-L*.25,0,0);g.fill();g.strokeStyle='#ffd3e477';g.lineWidth=.8*f.s;g.stroke();
+for(let side of [-1,1])for(let k=0;k<38;k++){let z=.12+k/46,e=side*W*.78*Math.sin(Math.PI*z*.92),o=side*R(2,8)*f.s;g.strokeStyle=`rgba(255,220,235,${R(.15,.5)})`;g.lineWidth=.55;g.beginPath();g.moveTo(e,-L*z);g.quadraticCurveTo(e+o*.3,-L*z-R(1,5)*f.s,e+o,-L*z-R(2,7)*f.s);g.stroke()}
+for(let v=-2;v<=2;v++){g.strokeStyle='#ffd5e133';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(v*W*.18,-L*.45,v*W*.18,-L*.88);g.stroke()}g.restore()}
+function draw(f,dt){f.open=Math.min(1,f.open+dt*.32);let b=cl(f.open*1.2,0,1);if(!b)return;let breeze=Math.sin(t*.42+f.p)*.1+Math.sin(t*.83+f.p*.7)*.035;g.save();g.translate(f.x,f.y);g.rotate(f.r+breeze+Math.sin(t*1.25+f.p)*.018);let stem=h*.24*f.s/90;g.lineCap='round';g.lineWidth=3*f.s;g.strokeStyle='#527b3c';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(12*f.s,stem*38,3*f.s,stem*100);g.stroke();
+for(let j=0;j<2;j++){g.save();g.translate(0,stem*(40+j*24));g.rotate((j?.7:-.65)+breeze);g.fillStyle=j?'#315f34':'#477c39';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(30*f.s,-27*f.s,52*f.s,-8*f.s);g.quadraticCurveTo(30*f.s,13*f.s,0,0);g.fill();g.restore()}
+g.translate(0,-4*f.s);g.rotate(Math.sin(t*.9+f.p)*.025);g.scale(b,b);for(let i=0;i<6;i++)petal(f,i,b);let core=g.createRadialGradient(0,-5*f.s,1,0,-5*f.s,20*f.s);core.addColorStop(0,'#fff2a0');core.addColorStop(.4,'#d6d34c');core.addColorStop(1,'#84933300');g.fillStyle=core;g.beginPath();g.ellipse(0,-7*f.s,17*f.s,13*f.s,0,0,7);g.fill();for(let k=0;k<13;k++){let a=k*7/13;g.strokeStyle=k%2?'#e8db6c':'#f5b85a';g.lineWidth=1.2*f.s;g.beginPath();g.moveTo(Math.cos(a)*5*f.s,-7*f.s+Math.sin(a)*4*f.s);g.lineTo(Math.cos(a)*R(18,29)*f.s,-7*f.s+Math.sin(a)*R(16,24)*f.s);g.stroke()}g.restore()}
+function frame(now){let dt=Math.min(.04,(now-(frame.last||now))/1000);frame.last=now;t+=dt;g.fillStyle='#08050b';g.fillRect(0,0,w,h);let bg=g.createRadialGradient(w/2,h*.48,0,w/2,h*.48,Math.max(w,h)*.7);bg.addColorStop(0,'#52103030');bg.addColorStop(1,'#08050b00');g.fillStyle=bg;g.fillRect(0,0,w,h);if(Math.random()<.3)dust.push({x:R(0,w),y:R(0,h),life:1,r:R(.5,1.7),vx:R(-4,4),vy:R(-10,-2)});dust=dust.filter(p=>p.life>0);for(let p of dust){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt*.16;g.fillStyle=`rgba(255,190,220,${p.life*.45})`;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}flowers.slice().sort((a,b)=>a.y-b.y).forEach(f=>draw(f,dt));requestAnimationFrame(frame)}
+function tap(x,y){for(let i=0;i<22;i++)dust.push({x,y,life:1,r:R(1,2.7),vx:R(-48,48),vy:R(-55,25)});flowers.push(bloom(x,y,Math.min(w,h)*.105,R(-.3,.3)));if(flowers.length>13)flowers.shift()}
+c.addEventListener('pointerdown',e=>tap(e.clientX,e.clientY));addEventListener('resize',size);size();requestAnimationFrame(frame)})();
+</script></body></html>
